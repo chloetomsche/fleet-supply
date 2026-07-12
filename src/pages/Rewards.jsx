@@ -1,6 +1,13 @@
 function Rewards() {
     return (
         <>
+        <div>
+            <div>
+                <div>
+                    <div></div>
+                </div>
+            </div>
+        </div>
         </>
     )
 }

@@ -8,7 +8,7 @@ function Services() {
         <h1 className="font-medium text-[#DC2126] fugaz-one-regular text-5xl ">
           SERVICES
         </h1>
-        <p className="font-medium">Note: Services vary by loction</p>
+        <p className="font-medium">Note: Services vary by location</p>
       </div>
 
       <AnimateOnScroll>

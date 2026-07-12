@@ -5,7 +5,6 @@ function SideFilterBar({
   setSelectedSeason,
   setSelectedBrand,
   setSelectedDepartment,
-  filteredProducts,
   activeFilter,
   setActiveFilter,
 }) {
@@ -20,84 +19,110 @@ function SideFilterBar({
   return (
     <>
       {activeFilter ? (
-        <div>
-          <button onClick={() => setActiveFilter(null)}>← Back</button>
-          <div className="flex flex-col">
-            {activeFilter === "department" &&
-              departmentCategories.map((department) => (
-                <div>
-                  <h1 onClick={() => setCategory(department)}>{department}</h1>
-                </div>
-              ))}
-          </div>
+        <div className="flex flex-col w-96 self-start gap-2">
+          <button
+            className="font-medium cursor-pointer w-20 hover:font-bold"
+            onClick={() => setActiveFilter(null)}
+          >
+            ← Back
+          </button>
+          <div className="flex flex-col border-t border-l border-r ">
+            <div className="flex flex-col">
+              {activeFilter === "department" &&
+                departmentCategories.map((department) => (
+                  <div className="cursor-pointer hover:bg-[#DC2126] hover:text-white ">
+                    <h1
+                      className="font-medium border-b px-4 py-4 "
+                      onClick={() => {
+                        setCategory("Department");
+                        setSelectedDepartment(department);
+                      }}
+                    >
+                      {department}
+                    </h1>
+                  </div>
+                ))}
+            </div>
 
-          <div className="flex flex-col">
-            {activeFilter === "season" &&
-              seasons.map((season) => (
-                <div>
-                  <h1 onClick={() => setCategory(season)}>{season}</h1>
-                </div>
-              ))}
-          </div>
+            <div className="flex flex-col">
+              {activeFilter === "season" &&
+                seasons.map((season) => (
+                  <div>
+                    <h1
+                      className="cursor-pointer hover:bg-[#DC2126] hover:text-white font-medium border-b px-4 py-4 "
+                      onClick={() => {
+                        setCategory("Season");
+                        setSelectedSeason(season);
+                      }}
+                    >
+                      {season}
+                    </h1>
+                  </div>
+                ))}
+            </div>
 
-
-          <div className="flex flex-col">
-            {activeFilter === "brands" &&
-              brands.map((brand) => (
-                <div>
-                  <h1 onClick={() => setCategory(brand)}>{brand}</h1>
-                </div>
-              ))}
+            <div className="flex flex-col">
+              {activeFilter === "brands" &&
+                brands.map((brand) => (
+                  <div>
+                    <h1
+                      className="cursor-pointer hover:bg-[#DC2126] hover:text-white font-medium border-b px-4 py-4 "
+                      onClick={() => {
+                        setCategory("Brands");
+                        setSelectedBrand(brand);
+                      }}
+                    >
+                      {brand}
+                    </h1>
+                  </div>
+                ))}
+            </div>
           </div>
         </div>
       ) : (
         <div className="flex flex-col border w-96 self-start">
           <h1 className="font-medium border-b px-4 py-4 ">Shop All</h1>
-          <div className="flex justify-between border-b px-4 py-4 hover:bg-[#DC2126] hover:text-white">
-            <h1 className="">Shop By Season</h1>
-            <button
-              className="cursor-pointer hover:font-bold"
+          <div className="flex border-b px-4 py-4 cursor-pointer hover:bg-[#DC2126] hover:text-white">
+            <h1
+              className=""
               onClick={() => {
                 setActiveFilter("season");
               }}
             >
-              &#8594;
-            </button>
+              Shop By Season
+            </h1>
           </div>
-          <div className="flex justify-between border-b px-4 py-4 hover:bg-[#DC2126] hover:text-white">
-            <h1 className="">Shop By Department</h1>
-            <button
-              className="cursor-pointer hover:font-bold"
+          <div className="flex justify-between border-b px-4 py-4 hover:bg-[#DC2126] cursor-pointer hover:text-white">
+            <h1
+              className=""
               onClick={() => {
                 setActiveFilter("department");
               }}
             >
-              &#8594;
-            </button>
+              Shop By Department
+            </h1>
           </div>
-          <div className="flex justify-between border-b px-4 py-4 hover:bg-[#DC2126] hover:text-white">
-            <h1 className="">Shop By Deals</h1>
-            <button
-              className="cursor-pointer hover:font-bold"
+          <div className="flex justify-between border-b px-4 py-4 cursor-pointer hover:bg-[#DC2126] hover:text-white">
+            <h1
+              className=""
               onClick={() => {
                 setActiveFilter("deals");
               }}
             >
-              &#8594;
-            </button>
+              Shop By Deals
+            </h1>
           </div>
-          <div className="flex justify-between border-b px-4 py-4 hover:bg-[#DC2126] hover:text-white">
-            <h1 className="">Shop By Brand</h1>
-            <button
-              className="cursor-pointer hover:font-bold"
+          <div className="flex justify-between border-b px-4 py-4 hover:bg-[#DC2126] cursor-pointer hover:text-white">
+            <h1
+              className=""
               onClick={() => {
                 setActiveFilter("brands");
               }}
             >
-              &#8594;
-            </button>
+              Shop By Brand
+            </h1>
           </div>
-          <h1 className="px-4 py-4 hover:bg-[#DC2126] hover:text-white cursor-pointer hover:font-bold">
+          <h1 className="px-4 py-4 hover:bg-[#DC2126] hover:text-white cursor-pointer">
             Gift Cards
           </h1>
         </div>

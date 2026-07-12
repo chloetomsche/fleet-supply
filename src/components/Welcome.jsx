@@ -7,7 +7,7 @@ function Welcome({ setPage }) {
       <div className="flex justify-between px-6">
         <div className="flex flex-col rounded-sm gap-20 ">
           <div className="flex flex-col mt-15 rounded-sm px-4 py-4 gap-8 ">
-            <h1 className="fugaz-one-regular text-5xl font-medium text-[#DC2126]">
+            <h1 className="fugaz-one-regular text-5xl font-medium text-[rgb(220,33,38)]">
               WELCOME TO FLEET SUPPLY
             </h1>
 
